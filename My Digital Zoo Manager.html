@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>My Wildlife Park Manager</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8e7;
+            text-align: center;
+            color: #333333;
+        }
+
+        h1 {
+            color: #8b4513;
+        }
+
+        #zoo {
+            width: 420px;
+            border: 3px solid #8b4513;
+            border-radius: 12px;
+            background-color: white;
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        .zone {
+            border: 2px solid #cd853f;
+            border-radius: 8px;
+            margin: 10px;
+            padding: 12px;
+            background-color: #fffaf0;
+            text-align: left;
+        }
+
+        .animal {
+            font-weight: bold;
+            color: #d2691e;
+        }
+
+        button {
+            background-color: #8b4513;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 22px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #output {
+            width: 420px;
+            border: 2px dashed #8b4513;
+            border-radius: 10px;
+            background-color: #ffffff;
+            margin: 20px auto;
+            padding: 12px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Wildlife Park Manager</h1>
+
+    <p>
+        Explore animal habitats and learn about parent, child,
+        sibling, and different types of DOM nodes.
+    </p>
+
+    <div id="zoo">
+
+        <div class="zone" id="tigerZone">
+            <h2>Tiger Habitat</h2>
+            <p>Animal: <span class="animal">Tiger</span></p>
+        </div>
+
+        <div class="zone" id="giraffeZone">
+            <h2>Giraffe Habitat</h2>
+            <p>Animal: <span class="animal">Giraffe</span></p>
+        </div>
+
+        <div class="zone" id="zebraZone">
+            <h2>Zebra Habitat</h2>
+            <p>Animal: <span class="animal">Zebra</span></p>
+        </div>
+
+    </div>
+
+    <button onclick="manageZoo()">Explore Park</button>
+
+    <div id="output">
+        Wildlife park details will appear here.
+    </div>
+
+    <script>
+        function manageZoo() {
+
+            let zoo = document.getElementById("zoo");
+            let tigerZone = document.getElementById("tigerZone");
+            let giraffeZone = document.getElementById("giraffeZone");
+            let zebraZone = document.getElementById("zebraZone");
+            let output = document.getElementById("output");
+
+            let parentNodeName = tigerZone.parentNode.id;
+
+            let firstChildZone = zoo.children[0].id;
+            let secondChildZone = zoo.children[1].id;
+            let nextSiblingZone = tigerZone.nextElementSibling.id;
+            let previousSiblingZone = zebraZone.previousElementSibling.id;
+
+            let elementNodeType = tigerZone.nodeType;
+            let textNodeType = tigerZone.firstChild.nodeType;
+
+            tigerZone.style.backgroundColor = "#ffe4b5";
+            giraffeZone.style.backgroundColor = "#e0ffff";
+            zebraZone.style.backgroundColor = "#f5deb3";
+
+            tigerZone.querySelector("h2").innerHTML = "Updated Tiger Habitat";
+            giraffeZone.querySelector("h2").innerHTML = "Updated Giraffe Habitat";
+            zebraZone.querySelector("h2").innerHTML = "Updated Zebra Habitat";
+
+            output.innerHTML =
+                "<strong>DOM Tree Details:</strong><br>" +
+                "Parent of Tiger Habitat: " + parentNodeName + "<br>" +
+                "First child of Park: " + firstChildZone + "<br>" +
+                "Second child of Park: " + secondChildZone + "<br><br>" +
+
+                "<strong>Sibling Node Details:</strong><br>" +
+                "Next sibling of Tiger Habitat: " + nextSiblingZone + "<br>" +
+                "Previous sibling of Zebra Habitat: " + previousSiblingZone + "<br><br>" +
+
+                "<strong>Node Types:</strong><br>" +
+                "Tiger Habitat element node type: " + elementNodeType + "<br>" +
+                "Tiger Habitat first child node type: " + textNodeType + "<br><br>" +
+
+                "<strong>Park Updates:</strong><br>" +
+                "Animal habitat headings and background colours have been changed using JavaScript.";
+        }
+    </script>
+
+</body>
+
+</html>
